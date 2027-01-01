@@ -270,9 +270,11 @@ export class Race {
     const halfW = this.trackDef.width / 2;
     const active = input.enabled !== false;
 
+    // The horse faces local +Z and TrackPath.nor is its left side. Keep the
+    // controls relative to that direction so right steers right in chase view.
     let steerIn = 0;
-    if (active && input.left) steerIn -= 1;
-    if (active && input.right) steerIn += 1;
+    if (active && input.left) steerIn += 1;
+    if (active && input.right) steerIn -= 1;
     p.turnVis = lerp(p.turnVis, steerIn, 1 - Math.pow(0.001, dt));
     const steerAuthority = p.steer * (0.7 + 0.3 * (1 - clamp(p.speed / p.maxSpeed, 0, 1) * 0.45));
     p.lane += steerIn * steerAuthority * dt * (0.65 + 0.35 * clamp(p.speed / 12, 0, 1));

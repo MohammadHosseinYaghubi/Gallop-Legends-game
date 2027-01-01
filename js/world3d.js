@@ -358,16 +358,19 @@ export function buildObstacles(path, def) {
     const w = o.w || 8;
 
     if (o.type === 'fence') {
+      // With rotation.y = tmp.angle, local +Z follows the track tangent and
+      // local +X follows its normal. Span fences on X so they cross the track,
+      // just like the checkpoint gates, instead of running parallel to it.
       const postMat = new THREE.MeshLambertMaterial({ color: 0xf0ead8 });
       const plankMat = new THREE.MeshLambertMaterial({ color: 0xc8452f });
       for (const side of [-1, 1]) {
         const post = new THREE.Mesh(new THREE.BoxGeometry(0.22, 1.15, 0.22), postMat);
-        post.position.set(0, 0.57, side * w / 2);
+        post.position.set(side * w / 2, 0.57, 0);
         post.castShadow = true;
         g.add(post);
       }
       for (let i = 0; i < 3; i++) {
-        const plank = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.16, w + 0.4), i === 1 ? plankMat : postMat);
+        const plank = new THREE.Mesh(new THREE.BoxGeometry(w + 0.4, 0.16, 0.14), i === 1 ? plankMat : postMat);
         plank.position.set(0, 0.35 + i * 0.28, 0);
         plank.castShadow = true;
         g.add(plank);
