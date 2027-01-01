@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#1b3a24" />
+<title>Horse Champions: Ride to Glory</title>
+<link rel="stylesheet" href="css/style.css" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏇</text></svg>" />
+</head>
+<body>
+<canvas id="game-canvas"></canvas>
+<div id="vignette"></div>
+<div id="flash"></div>
+
+<!-- ============ TOP BAR ============ -->
+<header id="topbar" class="hidden">
+  <div class="tb-left">
+    <div class="tb-level" id="tb-level" title="Player level">
+      <div class="tb-level-badge">1</div>
+      <div class="tb-xp"><div id="tb-xp-fill"></div></div>
+    </div>
+    <div class="tb-coins"><span class="coin-ico">🪙</span><span id="tb-coins">0</span></div>
+  </div>
+  <div class="tb-right">
+    <button class="icon-btn" id="btn-settings" title="Settings">⚙</button>
+    <button class="icon-btn" id="btn-mute" title="Sound">🔊</button>
+  </div>
+</header>
+
+<!-- ============ MAIN MENU ============ -->
+<section id="screen-main-menu" class="screen">
+  <div class="menu-hero">
+    <h1 class="game-title"><span>Horse</span> Champions</h1>
+    <div class="game-subtitle">— Ride to Glory —</div>
+  </div>
+  <div class="menu-grid">
+    <button class="menu-btn primary" data-go="screen-race-select"><span class="mb-ico">🏆</span><span class="mb-label">Race</span><span class="mb-sub">Championship</span></button>
+    <button class="menu-btn" data-go="screen-training"><span class="mb-ico">🧗</span><span class="mb-label">Training</span><span class="mb-sub">Practice</span></button>
+    <button class="menu-btn" data-go="screen-challenge"><span class="mb-ico">🎯</span><span class="mb-label">Challenges</span><span class="mb-sub">Missions</span></button>
+    <button class="menu-btn" data-go="screen-stable"><span class="mb-ico">🐴</span><span class="mb-label">Stable</span><span class="mb-sub">Horses</span></button>
+    <button class="menu-btn" data-go="screen-shop"><span class="mb-ico">🛍</span><span class="mb-label">Shop</span><span class="mb-sub">Equipment</span></button>
+    <button class="menu-btn" data-go="screen-profile"><span class="mb-ico">👤</span><span class="mb-label">Profile</span><span class="mb-sub">Records</span></button>
+    <button class="menu-btn" data-go="screen-achievements"><span class="mb-ico">🏅</span><span class="mb-label">Trophies</span><span class="mb-sub">Achievements</span></button>
+    <button class="menu-btn" data-go="screen-leaderboard"><span class="mb-ico">📊</span><span class="mb-label">Ranks</span><span class="mb-sub">Leaderboard</span></button>
+  </div>
+  <div class="menu-footer">
+    <button class="daily-btn" id="btn-daily"><span class="db-ico">🎁</span><span id="daily-label">Daily Reward</span><span class="db-badge hidden" id="daily-badge">!</span></button>
+    <div class="menu-horse-tag" id="menu-horse-tag"></div>
+  </div>
+</section>
+
+<!-- ============ STABLE ============ -->
+<section id="screen-stable" class="screen panel-screen">
+  <div class="panel-head"><button class="back-btn" data-go="screen-main-menu">‹</button><h2>Stable</h2><div class="head-coins">🪙 <span class="coins-val">0</span></div></div>
+  <div class="stable-layout">
+    <div class="stable-list" id="stable-list"></div>
+    <div class="stable-detail" id="stable-detail"></div>
+  </div>
+</section>
+
+<!-- ============ HORSE SELECTION ============ -->
+<section id="screen-horse-select" class="screen panel-screen">
+  <div class="panel-head"><button class="back-btn" data-go="screen-main-menu">‹</button><h2>Horse Selection</h2><div class="head-coins">🪙 <span class="coins-val">0</span></div></div>
+  <div class="panel-body"><p class="panel-intro">Choose the horse you will ride. Each breed has its own handling, speed, stamina and jumping character.</p><div class="card-grid" id="horse-select-grid"></div></div>
+</section>
+
+<!-- ============ SHOP ============ -->
+<section id="screen-shop" class="screen panel-screen">
+  <div class="panel-head"><button class="back-btn" data-go="screen-main-menu">‹</button><h2>Equipment Shop</h2><div class="head-coins">🪙 <span class="coins-val">0</span></div></div>
+  <div class="shop-tabs" id="shop-tabs"></div>
+  <div class="shop-grid" id="shop-grid"></div>
+</section>
+
+<!-- ============ TRAINING ============ -->
+<section id="screen-training" class="screen panel-screen">
+  <div class="panel-head"><button class="back-btn" data-go="screen-main-menu">‹</button><h2>Training Ground</h2><div class="head-coins">🪙 <span class="coins-val">0</span></div></div>
+  <div class="panel-body">
+    <p class="panel-intro">Practice your riding skills. Complete exercises to earn coins and XP, and improve your horse's abilities.</p>
+    <div class="card-grid" id="training-list"></div>
+  </div>
+</section>
+
+<!-- ============ RACE SELECT ============ -->
+<section id="screen-race-select" class="screen panel-screen">
+  <div class="panel-head"><button class="back-btn" data-go="screen-main-menu">‹</button><h2>Championship Races</h2><div class="head-coins">🪙 <span class="coins-val">0</span></div></div>
+  <div class="race-select-layout">
+    <div class="card-grid" id="race-list"></div>
+    <div class="race-preview" id="race-preview"></div>
+  </div>
+</section>
+
+<!-- ============ CHALLENGES ============ -->
+<section id="screen-challenge" class="screen panel-screen">
+  <div class="panel-head"><button class="back-btn" data-go="screen-main-menu">‹</button><h2>Challenges</h2><div class="head-coins">🪙 <span class="coins-val">0</span></div></div>
+  <div class="panel-body">
+    <p class="panel-intro">Special missions with unique objectives and exclusive rewards.</p>
+    <div class="card-grid" id="challenge-list"></div>
+  </div>
+</section>
+
+<!-- ============ RESULTS ============ -->
+<section id="screen-results" class="screen">
+  <div class="results-card" id="results-card"></div>
+</section>
+
+<!-- ============ PROFILE ============ -->
+<section id="screen-profile" class="screen panel-screen">
+  <div class="panel-head"><button class="back-btn" data-go="screen-main-menu">‹</button><h2>Player Profile</h2><div class="head-coins">🪙 <span class="coins-val">0</span></div></div>
+  <div class="panel-body" id="profile-body"></div>
+</section>
+
+<!-- ============ ACHIEVEMENTS ============ -->
+<section id="screen-achievements" class="screen panel-screen">
+  <div class="panel-head"><button class="back-btn" data-go="screen-main-menu">‹</button><h2>Achievements</h2><div class="head-coins">🪙 <span class="coins-val">0</span></div></div>
+  <div class="panel-body"><div class="card-grid" id="achievements-list"></div></div>
+</section>
+
+<!-- ============ LEADERBOARD ============ -->
+<section id="screen-leaderboard" class="screen panel-screen">
+  <div class="panel-head"><button class="back-btn" data-go="screen-main-menu">‹</button><h2>Leaderboard</h2><div class="head-coins">🪙 <span class="coins-val">0</span></div></div>
+  <div class="panel-body"><div id="leaderboard-body"></div></div>
+</section>
+
+<!-- ============ ACTIVE RACE SCREEN ============ -->
+<section id="screen-race" class="screen race-active-screen hidden" aria-label="Active race"></section>
+
+<!-- ============ HUD ============ -->
+<div id="hud" class="hidden">
+  <div class="hud-top">
+    <div class="hud-pos"><div class="hp-num" id="hud-pos">1</div><div class="hp-total" id="hud-pos-total">/4</div></div>
+    <div class="hud-race-info">
+      <div class="hud-track-name" id="hud-track-name">Track</div>
+      <div class="hud-progress"><div id="hud-progress-fill"></div><div class="hud-progress-markers" id="hud-progress-markers"></div></div>
+      <div class="hud-lap" id="hud-lap">Lap 1/1</div>
+    </div>
+    <div class="hud-timer" id="hud-timer">0:00.0</div>
+  </div>
+  <div class="hud-standings" id="hud-standings"></div>
+  <div class="hud-bottom">
+    <div class="hud-bars">
+      <div class="hud-bar-row"><span class="hb-label">Stamina</span><div class="hb-bar stamina"><div id="hud-stamina-fill"></div></div></div>
+      <div class="hud-bar-row"><span class="hb-label">Speed</span><div class="hb-bar speed"><div id="hud-speed-fill"></div></div><span class="hb-val" id="hud-speed-val">0 km/h</span></div>
+    </div>
+    <div class="hud-hint" id="hud-hint"></div>
+  </div>
+  <button id="btn-pause" title="Pause">II</button>
+  <div class="hud-event-feed" id="hud-feed"></div>
+</div>
+
+<!-- ============ TOUCH CONTROLS ============ -->
+<div id="touch-controls" class="hidden">
+  <div class="tc-left">
+    <button class="tc-btn" id="tc-left">◀</button>
+    <button class="tc-btn" id="tc-right">▶</button>
+  </div>
+  <div class="tc-right">
+    <button class="tc-btn small" id="tc-sprint">⚡</button>
+    <button class="tc-btn" id="tc-jump">⤒</button>
+    <button class="tc-btn small" id="tc-brake">▼</button>
+    <button class="tc-btn" id="tc-gas">▲</button>
+  </div>
+</div>
+
+<!-- ============ COUNTDOWN / OVERLAYS ============ -->
+<div id="countdown" class="hidden"><div id="countdown-num">3</div><div id="countdown-label"></div></div>
+<div id="big-toast" class="hidden"></div>
+<div id="loading"><div class="load-inner"><div class="load-horse">🐎</div><div class="load-title">Horse Champions</div><div class="load-bar"><div id="load-fill"></div></div><div class="load-tip" id="load-tip">Saddling up…</div></div></div>
+
+<!-- ============ PAUSE ============ -->
+<div id="pause-menu" class="modal hidden">
+  <div class="modal-card">
+    <h2>Paused</h2>
+    <div class="pause-info" id="pause-info"></div>
+    <button class="btn primary" id="btn-resume">Resume</button>
+    <button class="btn" id="btn-restart-race">Restart</button>
+    <button class="btn danger" id="btn-quit-race">Quit Race</button>
+  </div>
+</div>
+
+<!-- ============ SETTINGS ============ -->
+<div id="settings-modal" class="modal hidden">
+  <div class="modal-card">
+    <h2>Settings</h2>
+    <div class="set-row"><label>Music</label><input type="range" id="set-music" min="0" max="100" value="50"><span class="set-val" id="set-music-val">50</span></div>
+    <div class="set-row"><label>Sound FX</label><input type="range" id="set-sfx" min="0" max="100" value="80"><span class="set-val" id="set-sfx-val">80</span></div>
+    <div class="set-row"><label>Graphics</label><div class="seg" id="set-graphics"><button data-q="low">Low</button><button data-q="medium">Medium</button><button data-q="high">High</button></div></div>
+    <div class="set-row"><label>Camera</label><div class="seg" id="set-camera"><button data-c="near">Near</button><button data-c="far">Far</button><button data-c="tv">TV</button></div></div>
+    <div class="set-row"><label>Units</label><div class="seg" id="set-units"><button data-u="km">km/h</button><button data-u="mph">mph</button></div></div>
+    <div class="set-row buttons"><button class="btn danger" id="btn-reset-save">Reset Progress</button><button class="btn" id="btn-close-settings">Close</button></div>
+  </div>
+</div>
+
+<!-- ============ DAILY REWARD ============ -->
+<div id="daily-modal" class="modal hidden">
+  <div class="modal-card daily-card">
+    <h2>🎁 Daily Reward</h2>
+    <div class="daily-streak" id="daily-streak"></div>
+    <div class="daily-grid" id="daily-grid"></div>
+    <button class="btn primary" id="btn-claim-daily">Claim</button>
+    <button class="btn" id="btn-close-daily">Close</button>
+  </div>
+</div>
+
+<!-- ============ CONFIRM ============ -->
+<div id="confirm-modal" class="modal hidden">
+  <div class="modal-card"><h2 id="confirm-title">Are you sure?</h2><p id="confirm-text"></p><div class="row"><button class="btn danger" id="confirm-yes">Yes</button><button class="btn" id="confirm-no">Cancel</button></div></div>
+</div>
+
+<div id="coin-layer"></div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
